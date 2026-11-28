@@ -5,8 +5,6 @@ import java.util.Comparator;
 import aed.tp2.Handle;
 
 public class Heap<T> {
-    // No especificaron nada acerca de si se puede usar esta estructura o no. No
-    // tenemos tiempo para implementar tantas cosas asi que opto por usar esto.
     private ArrayList<HandleHeap> data;
     private Comparator<T> comparator; // La clase del heap utiliza el comparator del tipo que le corresponda, ejemplo
                                       // PorMillasTotales, PorMillasDisponibles, etc
@@ -33,7 +31,8 @@ public class Heap<T> {
         };
 
         public void eliminar() {
-            this.nodoReferencia = null;
+            eliminarHeap(nodoReferencia);
+
         };
 
         // Estos dos metodos no se usan asi como estan, igual se modifican los indices
@@ -217,6 +216,23 @@ public class Heap<T> {
         data.add(h);
         siftUp();
         return h;
+    }
+
+    public void eliminarHeap(T elem) {
+        int i = 0;
+        while (i < data.size()) {
+            HandleHeap valorActual = data.get(i);
+            // Busco mi elemento
+            if (comparator.compare(valorActual.nodoReferencia, elem) == 0) {
+                // Si encontre cambio indice al ultimo, reemplazo i y hago siftDown
+                HandleHeap ultimo = data.get(data.size() - 1);
+                ultimo.indice = i;
+                data.set(i, ultimo);
+                data.remove(data.size() - 1);
+                siftDown(i);
+            }
+            i++;
+        }
     }
 
     public int size() {
